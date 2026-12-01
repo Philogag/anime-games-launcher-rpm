@@ -46,8 +46,11 @@ BuildRequires:  gtk4-devel
 BuildRequires:  libadwaita-devel
 BuildRequires:  glib2-devel
 BuildRequires:  wayland-devel
-
 BuildRequires:  desktop-file-utils
+
+# The icon is installed into the hicolor theme, whose subdirectories are owned
+# by this package; without it the file would land in an unowned directory.
+Requires:       hicolor-icon-theme
 
 %description
 Anime Games Launcher is a fully community powered games launcher. It ships a
@@ -76,8 +79,9 @@ cat %{SOURCE2} >> .cargo/config.toml
 %build
 %cargo_vendor_manifest
 # The upstream manifest is a virtual workspace: both binaries are members and
-# have to be selected explicitly.
-%cargo_build -p %{name} -p anirun
+# have to be selected explicitly. The `--` ends the cargo_build macro's own
+# option list (-n/-a/-f only), so -p reaches cargo.
+%cargo_build -- -p %{name} -p anirun
 
 %install
 # The cargo macros link target/release to the profile directory they build into.
