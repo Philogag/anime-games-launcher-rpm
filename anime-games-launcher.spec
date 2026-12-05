@@ -6,7 +6,7 @@
 %global rustflags_debuginfo 1
 
 Name:           anime-games-launcher
-Version:        2.2.1
+Version:        2.3.0
 Release:        1%{?dist}
 Summary:        Universal games launcher powered by Luau scripts
 
@@ -125,5 +125,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{appid}.desktop
 %{_bindir}/anirun
 
 %changelog
+* Sat Dec 05 2026 philogag <[EMAIL_REDACTED]> - 2.3.0-1
+- Update to 2.3.0.
 * Tue Dec 01 2026 philogag <[EMAIL_REDACTED]> - 2.2.1-1
 - Initial package
