@@ -6,7 +6,7 @@
 %global rustflags_debuginfo 1
 
 Name:           anime-games-launcher
-Version:        2.2.1
+Version:        2.3.0
 Release:        1%{?dist}
 Summary:        Universal games launcher powered by Luau scripts
 
@@ -51,6 +51,11 @@ BuildRequires:  desktop-file-utils
 # The icon is installed into the hicolor theme, whose subdirectories are owned
 # by this package; without it the file would land in an unowned directory.
 Requires:       hicolor-icon-theme
+
+# Since 2.3.0 the games sandboxing system shells out to the external bwrap
+# binary. Upstream strongly recommends having a sandboxing engine installed, but
+# the launcher still runs games without one, so this stays a soft dependency.
+Recommends:     bubblewrap
 
 %description
 Anime Games Launcher is a fully community powered games launcher. It ships a
@@ -125,5 +130,8 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{appid}.desktop
 %{_bindir}/anirun
 
 %changelog
+* Mon Dec 07 2026 philogag <[EMAIL_REDACTED]> - 2.3.0-1
+- Update to 2.3.0.
+
 * Tue Dec 01 2026 philogag <[EMAIL_REDACTED]> - 2.2.1-1
 - Initial package
