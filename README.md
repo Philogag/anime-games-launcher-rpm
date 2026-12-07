@@ -20,9 +20,16 @@ The package also ships `anirun`, upstream's CLI for downloading `agl-packages`
 packages and running Luau modules against the launcher runtime. It is a
 developer tool and no dependency of the launcher.
 
-Supported chroots: **Fedora 42+ and rawhide**. Upstream builds with Rust edition
-2024 and binds GTK 4.18 / libadwaita 1.7, so older chroots (and EPEL) cannot
-work.
+Since 2.3.0 the optional games sandboxing feature launches games through the
+external `bwrap` binary. The package carries `Recommends: bubblewrap`, so a
+normal `dnf install` pulls it in; without it the launcher quietly runs games
+unsandboxed, exactly as before 2.3.0.
+
+Primary chroot: **Fedora 44**, the release builds target and where new versions
+are tested first. **Rawhide** builds alongside it. Fedora 42 and 43 have older
+builds but are no longer tracked. Upstream builds with Rust edition 2024 and
+binds GTK 4.18 / libadwaita 1.7, so anything older than Fedora 42 (and EPEL)
+cannot work at all.
 
 ## Why this repository is so small
 
@@ -96,7 +103,7 @@ follows the merge is the safety net.
 ## Publishing to COPR
 
 ```sh
-copr-cli create myfusion --chroot fedora-42-x86_64 --chroot fedora-rawhide-x86_64
+copr-cli create myfusion --chroot fedora-44-x86_64 --chroot fedora-rawhide-x86_64
 copr-cli add-package-scm myfusion --name anime-games-launcher \
   --clone-url https://github.com/Philogag/anime-games-launcher-rpm.git \
   --branch main --method make_srpm --spec anime-games-launcher.spec
